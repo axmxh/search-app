@@ -7,7 +7,8 @@ Search page with faceted navigation for categories, brands, and price
 - make sure the mongodb service is running `mongod`
 - `cd backend`
 - `npm i`
-- `node index.js`
+- `npm run seed` (first time only, loads data.json into MongoDB)
+- `npm start`
 - `cd ..`
 - `cd frontend`
 - `npm i`

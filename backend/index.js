@@ -10,13 +10,13 @@ app.use(bodyParser.urlencoded({ extended: false }));
 app.use(bodyParser.json());
 
 // db config
-let db = 'mongodb://localhost/products';
+let db = process.env.MONGO_URI || 'mongodb://localhost/products';
 /*  
     db.products.insertMany( data.json )
 */
 // connect
 mongoose
-  .connect(db)
+  .connect(db, { useNewUrlParser: true, useUnifiedTopology: true })
   .then(() => {
     console.log('MongoDB conected!');
   })
