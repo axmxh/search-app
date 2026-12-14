@@ -3,10 +3,10 @@ const mongoose = require('mongoose');
 const Product = require('./model/Product');
 const data = require('./data.json');
 
-const db = process.env.MONGO_URI || 'mongodb://localhost/products';
+const db = process.env.MONGO_URI || 'mongodb://127.0.0.1/products';
 
 mongoose
-  .connect(db, { useNewUrlParser: true, useUnifiedTopology: true })
+  .connect(db)
   .then(() => Product.deleteMany({}))
   .then(() => Product.insertMany(data))
   .then(docs => console.log(`Seeded ${docs.length} products`))
